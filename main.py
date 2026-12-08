@@ -14,6 +14,8 @@ def main():
         raise SystemExit('Entry must be a single line.')
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     with open(os.path.join(OUTPUT_DIR, 'entry.txt'), 'w', encoding='utf-8') as entry:
+        if not 1 <= len(ONE_LINER) <= 200:
+            raise ValueError('Sentence must contain 1-200 characters.')
         entry.write(ONE_LINER)
 
 
